@@ -1,6 +1,6 @@
 # Product Requirements
 
-*Plain-language purpose: what the software must do, for whom, and what we are deliberately NOT building yet.*
+_Plain-language purpose: what the software must do, for whom, and what we are deliberately NOT building yet._
 
 ## 1. Vision
 
@@ -21,24 +21,24 @@ See [PERMISSION_MATRIX.md](PERMISSION_MATRIX.md).
 
 ## 3. Release 1 — first paying schools (MVP)
 
-| # | Module | Must do |
-|---|---|---|
-| 1 | Tenancy & login | School registration by platform owner, staff invites, email/OTP login, roles & permissions, audit log |
-| 2 | School setup | Profile, branding (logo/colours), campuses, academic years, terms, grades, classes, sections, subjects, grading schemes. **No hard-coded board** (CBSE/ICSE/State Board are optional templates) |
-| 3 | **Data import** | Excel/CSV import for students, guardians, staff, classes and opening fee balances, with a preview, row-level errors and undo of the last import |
-| 4 | Admissions | Enquiry → contacted → visit scheduled → application → review → admitted / rejected / withdrawn; documents; convert to student |
-| 5 | Students & guardians | Profiles, documents (private storage), guardian links (one guardian can have several children), enrolment, promotion, transfer, status history |
-| 6 | Staff | Directory, profile, department, designation, documents |
-| 7 | Attendance | Daily class attendance by teachers, corrections with approval, reports, parent notification of absence |
-| 8 | Fees | Fee categories, structures, assignment to students, invoices, concessions, manual payments, receipts with unbroken numbering, refunds, dues reports |
-| 9 | Online payments | Razorpay checkout into **each school's own merchant account**; verification by signed webhook; reconciliation |
-| 10 | Communication | Announcements, circulars, email + SMS (DLT-registered templates) + in-app notifications |
-| 11 | Parent/teacher web views | Mobile-friendly web (PWA): child's attendance, dues, payment, receipts, announcements; teacher attendance marking |
-| 12 | Year-end rollover | Promote students, carry forward dues, close and archive the year |
-| 13 | AI assistant | Answers questions using only the data the logged-in user is allowed to see |
-| 14 | AI admission calling | Tamil + English, inbound and permitted outbound calls; creates/updates admission enquiries. See [VOICE_AGENT_SPECIFICATION.md](VOICE_AGENT_SPECIFICATION.md) |
-| 15 | Exams | Exam setup, marks entry, grading, report cards |
-| 16 | SaaS billing | Plans, our own subscription payments via Razorpay, usage limits (AI minutes) |
+| #   | Module                   | Must do                                                                                                                                                                                         |
+| --- | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Tenancy & login          | School registration by platform owner, staff invites, email/OTP login, roles & permissions, audit log                                                                                           |
+| 2   | School setup             | Profile, branding (logo/colours), campuses, academic years, terms, grades, classes, sections, subjects, grading schemes. **No hard-coded board** (CBSE/ICSE/State Board are optional templates) |
+| 3   | **Data import**          | Excel/CSV import for students, guardians, staff, classes and opening fee balances, with a preview, row-level errors and undo of the last import                                                 |
+| 4   | Admissions               | Enquiry → contacted → visit scheduled → application → review → admitted / rejected / withdrawn; documents; convert to student                                                                   |
+| 5   | Students & guardians     | Profiles, documents (private storage), guardian links (one guardian can have several children), enrolment, promotion, transfer, status history                                                  |
+| 6   | Staff                    | Directory, profile, department, designation, documents                                                                                                                                          |
+| 7   | Attendance               | Daily class attendance by teachers, corrections with approval, reports, parent notification of absence                                                                                          |
+| 8   | Fees                     | Fee categories, structures, assignment to students, invoices, concessions, manual payments, receipts with unbroken numbering, refunds, dues reports                                             |
+| 9   | Online payments          | Razorpay checkout into **each school's own merchant account**; verification by signed webhook; reconciliation                                                                                   |
+| 10  | Communication            | Announcements, circulars, email + SMS (DLT-registered templates) + in-app notifications                                                                                                         |
+| 11  | Parent/teacher web views | Mobile-friendly web (PWA): child's attendance, dues, payment, receipts, announcements; teacher attendance marking                                                                               |
+| 12  | Year-end rollover        | Promote students, carry forward dues, close and archive the year                                                                                                                                |
+| 13  | AI assistant             | Answers questions using only the data the logged-in user is allowed to see                                                                                                                      |
+| 14  | AI admission calling     | Tamil + English, inbound and permitted outbound calls; creates/updates admission enquiries. See [VOICE_AGENT_SPECIFICATION.md](VOICE_AGENT_SPECIFICATION.md)                                    |
+| 15  | Exams                    | Exam setup, marks entry, grading, report cards                                                                                                                                                  |
+| 16  | SaaS billing             | Plans, our own subscription payments via Razorpay, usage limits (AI minutes)                                                                                                                    |
 
 UI language: English first; Tamil UI strings must be possible (all text through an i18n layer from day one).
 

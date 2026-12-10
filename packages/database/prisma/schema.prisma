@@ -1,0 +1,12 @@
+// Database schema. See docs/DATABASE_DESIGN.md.
+// Phase 1 has no tables yet. Phase 2 adds schools, users, memberships, roles and audit logs.
+// The connection URL lives in prisma.config.ts (read from the root .env.local).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}

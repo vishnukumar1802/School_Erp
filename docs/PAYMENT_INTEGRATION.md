@@ -1,14 +1,14 @@
 # Payment Integration (Razorpay)
 
-*Plain-language purpose: how money moves, and the rules that stop us from recording a payment that
-didn't happen or recording one twice.*
+_Plain-language purpose: how money moves, and the rules that stop us from recording a payment that
+didn't happen or recording one twice._
 
 ## 1. Two separate money flows
 
-| Flow | Who pays | Who receives | Phase |
-|---|---|---|---|
-| **A. School fees** | Parent | The school's **own** Razorpay merchant account | 6 |
-| **B. SaaS subscription** | School | Our business Razorpay account | 8 |
+| Flow                     | Who pays | Who receives                                   | Phase |
+| ------------------------ | -------- | ---------------------------------------------- | ----- |
+| **A. School fees**       | Parent   | The school's **own** Razorpay merchant account | 6     |
+| **B. SaaS subscription** | School   | Our business Razorpay account                  | 8     |
 
 They use different Razorpay accounts, different keys and different code paths. Never mix them.
 
@@ -26,7 +26,7 @@ database), shown once, rotatable, and only the owner role can change it.
    server, never sent from the browser). Store `payment_gateway_orders` row.
 3. Browser opens Razorpay Checkout.
 4. On success the browser sends `razorpay_payment_id`, `order_id`, `signature` → server verifies the
-   signature. Status becomes *verifying*, not *paid*.
+   signature. Status becomes _verifying_, not _paid_.
 5. **Webhook** `payment.captured` (signature verified with the webhook secret) is the authority:
    record `payments`, allocate to invoice, issue receipt — in one database transaction.
 6. Parent and accountant see the receipt.

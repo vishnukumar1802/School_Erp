@@ -1,6 +1,6 @@
 # System Architecture
 
-*Plain-language purpose: how the pieces fit together, and the rules that keep them from becoming a mess.*
+_Plain-language purpose: how the pieces fit together, and the rules that keep them from becoming a mess._
 
 ## 1. Shape of the system
 
@@ -73,13 +73,13 @@ running app.
 
 ## 5. Hosting
 
-| Part | Host | Why |
-|---|---|---|
-| apps/web | Vercel | Simple Next.js hosting |
-| Database, Auth, Storage | Supabase Pro, Mumbai region | Managed Postgres in India |
+| Part                            | Host                                                                                           | Why                                                      |
+| ------------------------------- | ---------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| apps/web                        | Vercel                                                                                         | Simple Next.js hosting                                   |
+| Database, Auth, Storage         | Supabase Pro, Mumbai region                                                                    | Managed Postgres in India                                |
 | apps/worker, apps/voice-service | A host that supports long-running processes (e.g. Railway, Render, Fly.io — decide in Phase 5) | Vercel functions are short-lived; calls and jobs are not |
-| Error tracking | Sentry (free tier first) | |
-| Uptime | A free uptime monitor | |
+| Error tracking                  | Sentry (free tier first)                                                                       |                                                          |
+| Uptime                          | A free uptime monitor                                                                          |                                                          |
 
 Environments: **development** (Supabase dev project), **staging**, **production** — separate
 Supabase projects and separate Razorpay test/live keys.

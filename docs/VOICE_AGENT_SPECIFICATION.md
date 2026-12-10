@@ -1,7 +1,7 @@
 # Voice Agent Specification — AI Admission Calling
 
-*Plain-language purpose: how the AI phone agent answers and makes admission calls for each school,
-and the limits it must respect.*
+_Plain-language purpose: how the AI phone agent answers and makes admission calls for each school,
+and the limits it must respect._
 
 ## 1. Build-vs-buy decision (ADR-003)
 

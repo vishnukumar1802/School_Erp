@@ -1,0 +1,31 @@
+{
+  "name": "school-erp",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "npm run dev -w @school-erp/web",
+    "build": "npm run db:generate && npm run build -w @school-erp/web",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "test:e2e": "npm run test:e2e -w @school-erp/web",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:generate": "npm run generate -w @school-erp/database",
+    "db:migrate": "npm run migrate:dev -w @school-erp/database",
+    "db:studio": "npm run studio -w @school-erp/database"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.2"
+  },
+  "allowScripts": {
+    "@prisma/engines@7.10.1": true,
+    "prisma@7.10.1": true
+  }
+}

@@ -4,10 +4,12 @@ Multi-tenant School ERP SaaS. The owner is **not a professional developer**: exp
 in plain language, and keep changes small enough to review.
 
 ## Read first
+
 Before any task, read the docs relevant to it in `docs/`. `docs/DECISIONS.md` lists what is decided;
 do not silently go against an ADR — propose a change to it instead.
 
 ## How to work
+
 1. Inspect the existing code before changing anything.
 2. State a short plan and the files you will touch; wait for approval on anything larger than one module.
 3. Change **only** the requested scope. Never rewrite the project to fix one error.
@@ -19,10 +21,12 @@ do not silently go against an ADR — propose a change to it instead.
 8. If a doc is now wrong, update it in the same change.
 
 ## Stack
+
 Next.js (App Router) + TypeScript (strict) · Prisma · PostgreSQL on Supabase · Supabase Auth ·
 Zod · Vitest · Playwright · npm workspaces monorepo (`apps/*`, `packages/*`).
 
 ## Non-negotiable rules
+
 - **Tenant isolation:** every school-owned table has `school_id` and RLS. Query school data only
   through the tenant-scoped client from `packages/database`. Never accept a `schoolId` from the client
   without checking the user's membership. Never use the RLS-bypassing database role in app code.
@@ -40,7 +44,26 @@ Zod · Vitest · Playwright · npm workspaces monorepo (`apps/*`, `packages/*`).
 - **Text:** user-facing strings go through the i18n layer (English now, Tamil later).
 
 ## Commands
-None yet — add `install`, `dev`, `lint`, `typecheck`, `test`, `db:migrate` here once Phase 1 creates them.
+
+Run from the repo root:
+
+| Command                                           | What it does                                                         |
+| ------------------------------------------------- | -------------------------------------------------------------------- |
+| `npm install`                                     | Install all workspaces                                               |
+| `npm run dev`                                     | Start the web app at http://localhost:3000                           |
+| `npm run lint` / `npm run typecheck` / `npm test` | Checks that CI also runs                                             |
+| `npm run format`                                  | Format with Prettier (`format:check` in CI)                          |
+| `npm run build` then `npm run test:e2e`           | Production build, then Playwright smoke tests                        |
+| `npm run db:generate`                             | Regenerate the Prisma client after editing `schema.prisma`           |
+| `npm run db:migrate`                              | Create and apply a migration to the dev database (uses `DIRECT_URL`) |
+
+Env: one file, `.env.local` at the repo root (template: `.env.example`).
+
+Versions: Next.js 16 (Cache Components on — read `node_modules/next/dist/docs/` before using an
+unfamiliar API), Prisma 7 (`prisma.config.ts`, `prisma-client` generator, `@prisma/adapter-pg`),
+Zod 4. Request-time data must sit under `<Suspense>` and call `await connection()` (or another
+request API) first.
 
 ## Dev machine
+
 Windows, 8 GB RAM: use the hosted Supabase dev project (no Docker); run one dev server at a time.
